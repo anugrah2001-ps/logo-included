@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as EkosistemRouteImport } from './routes/ekosistem'
+import { Route as KreditRouteImport } from './routes/kredit'
 import { Route as ProdukRouteImport } from './routes/produk'
 import { Route as ProfilRouteImport } from './routes/profil'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const EkosistemRoute = EkosistemRouteImport.update({
   id: '/ekosistem',
   path: '/ekosistem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KreditRoute = KreditRouteImport.update({
+  id: '/kredit',
+  path: '/kredit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProdukRoute = ProdukRouteImport.update({
@@ -38,12 +44,14 @@ const ProfilRoute = ProfilRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ekosistem': typeof EkosistemRoute
+  '/kredit': typeof KreditRoute
   '/produk': typeof ProdukRoute
   '/profil': typeof ProfilRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ekosistem': typeof EkosistemRoute
+  '/kredit': typeof KreditRoute
   '/produk': typeof ProdukRoute
   '/profil': typeof ProfilRoute
 }
@@ -51,20 +59,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ekosistem': typeof EkosistemRoute
+  '/kredit': typeof KreditRoute
   '/produk': typeof ProdukRoute
   '/profil': typeof ProfilRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/ekosistem' | '/produk' | '/profil'
+  fullPaths: '/' | '/ekosistem' | '/kredit' | '/produk' | '/profil'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/ekosistem' | '/produk' | '/profil'
-  id: '__root__' | '/' | '/ekosistem' | '/produk' | '/profil'
+  to: '/' | '/ekosistem' | '/kredit' | '/produk' | '/profil'
+  id: '__root__' | '/' | '/ekosistem' | '/kredit' | '/produk' | '/profil'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   EkosistemRoute: typeof EkosistemRoute
+  KreditRoute: typeof KreditRoute
   ProdukRoute: typeof ProdukRoute
   ProfilRoute: typeof ProfilRoute
 }
@@ -83,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/ekosistem'
       fullPath: '/ekosistem'
       preLoaderRoute: typeof EkosistemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kredit': {
+      id: '/kredit'
+      path: '/kredit'
+      fullPath: '/kredit'
+      preLoaderRoute: typeof KreditRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/produk': {
@@ -105,6 +122,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   EkosistemRoute: EkosistemRoute,
+  KreditRoute: KreditRoute,
   ProdukRoute: ProdukRoute,
   ProfilRoute: ProfilRoute,
 }

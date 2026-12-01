@@ -15,6 +15,7 @@ const badgeVariants = cva(
           "border-transparent bg-destructive text-destructive-foreground shadow hover:bg-destructive/80",
         outline: "text-foreground",
         aktif: "border-transparent bg-success-soft text-success",
+        selesai: "border-transparent bg-violet-soft text-accent-foreground",
         segera: "border-transparent bg-gold-soft text-gold-foreground",
         gold: "border-transparent bg-gold text-gold-foreground",
       },

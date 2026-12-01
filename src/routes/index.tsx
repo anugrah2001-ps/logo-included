@@ -40,7 +40,7 @@ export const Route = createFileRoute("/")({
 
 const PRODUCTS = [
   { tab: "tabungan" as const, name: "Aster Saver", type: "Tabungan", rate: "2,5% p.a.", note: "Setoran awal Rp 50.000 · Bebas biaya admin" },
-  { tab: "giro" as const, name: "Aster Giro Bisnis", type: "Giro", rate: "Rekening bisnis", note: "Cek/Bilyet Giro digital · Mutasi lengkap" },
+  { tab: "giro" as const, name: "Aster Giro Bisnis", type: "Giro", rate: "hingga 2,0% p.a.", note: "Jasa giro tiering saldo · Cek/Bilyet Giro digital" },
   { tab: "deposito" as const, name: "Aster Deposito Berjangka", type: "Deposito", rate: "hingga 5,5% p.a.", note: "Tenor 1–12 bulan · Opsi ARO" },
 ];
 

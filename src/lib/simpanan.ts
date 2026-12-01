@@ -49,3 +49,26 @@ export function nomorKartuVirtual(nik: string): string {
 export function nomorRekeningVirtual(nik: string): string {
   return "889" + nik.slice(4, 11);
 }
+
+/** Tiering jasa giro Aster Giro Bisnis (p.a., atas seluruh saldo sesuai tier). */
+export const GIRO_TIER = [
+  { min: 0, max: 10_000_000, bungaPa: 0 },
+  { min: 10_000_000, max: 50_000_000, bungaPa: 0.5 },
+  { min: 50_000_000, max: 100_000_000, bungaPa: 1.0 },
+  { min: 100_000_000, max: 500_000_000, bungaPa: 1.5 },
+  { min: 500_000_000, max: Infinity, bungaPa: 2.0 },
+] as const;
+export const GIRO_ADMIN = 25_000;
+
+export function jasaGiroTier(saldo: number): number {
+  return [...GIRO_TIER].reverse().find((t) => saldo >= t.min)!.bungaPa;
+}
+
+/** Estimasi jasa giro per bulan setelah pajak 20% dan biaya admin. */
+export function hitungGiro(saldo: number) {
+  const bungaPa = jasaGiroTier(saldo);
+  const jasaKotor = Math.round((saldo * (bungaPa / 100)) / 12);
+  const pajak = Math.round(jasaKotor * PAJAK_BUNGA);
+  const jasaBersih = jasaKotor - pajak;
+  return { bungaPa, jasaKotor, pajak, jasaBersih, admin: GIRO_ADMIN, bersihSetelahAdmin: jasaBersih - GIRO_ADMIN };
+}

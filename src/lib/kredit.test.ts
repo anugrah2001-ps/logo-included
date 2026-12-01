@@ -7,7 +7,7 @@ describe("Aturan kredit", () => {
     expect(hitungCicilan("kta", 12_000_000, 12).bulanan).toBe(1_099_000);
   });
   it("UMKM anuitas 8,5% p.a.: Rp 100 juta 12 bulan ≈ Rp 8.721.978/bln", () => {
-    expect(hitungCicilan("umkm", 100_000_000, 12).bulanan).toBe(8.721.978);
+    expect(hitungCicilan("umkm", 100_000_000, 12).bulanan).toBe(8_721_978);
   });
   it("batas DSR 35%", () => {
     expect(DSR_MAKS).toBe(0.35);

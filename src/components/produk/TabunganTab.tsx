@@ -96,7 +96,7 @@ export function TabunganTab() {
               <CheckCircle2 className="size-6 shrink-0" />
               <div>
                 <p className="font-bold">Rekening berhasil dibuka (simulasi)</p>
-                <p className="text-sm">Selamat datang di Bank Aster, {result.nama.split(" ")[0]}!</p>
+                <p className="text-sm">Selamat datang di Bank Aster, {result.nama.split(" ")[0]}.</p>
               </div>
             </div>
             <VirtualCard name={result.nama} number={nomorKartuVirtual(result.nik)} className="mx-auto" />

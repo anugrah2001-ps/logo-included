@@ -59,7 +59,7 @@ export function OrbitVisual({ chips = [], className }: { chips?: OrbitChip[]; cl
       </div>
 
       {/* Cahaya latar belakang ungu */}
-      <div className="pointer-events-none absolute inset-[30%] -z-10 rounded-full bg-violet/40 blur-3xl" aria-hidden />
+      <div className="pointer-events-none absolute inset-[30%] -z-10 rounded-full bg-violet/40" aria-hidden />
 
       {/* 4. Tiga Kartu Info di Sekeliling Orbit (Mengambang halus) */}
       {chips.slice(0, 3).map((c, i) => (

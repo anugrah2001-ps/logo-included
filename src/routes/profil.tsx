@@ -162,7 +162,7 @@ function Profil() {
               <div className="group card-lift h-full rounded-3xl border border-border bg-card p-7 shadow-soft">
                 <span
                   className={cn(
-                    "grid size-12 place-items-center rounded-2xl transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110",
+                    "grid size-12 place-items-center rounded-2xl transition-transform duration-500",
                     k.gold ? "bg-gold-soft text-gold" : "bg-violet-soft text-primary",
                   )}
                 >

@@ -45,13 +45,13 @@ export function PillarCards({ className }: { className?: string }) {
               )}
             >
               <div
-                className="pointer-events-none absolute -right-16 -top-16 size-40 rounded-full bg-violet/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+                className="hidden"
                 aria-hidden
               />
               <div className="flex items-start justify-between">
                 <span
                   className={cn(
-                    "grid size-12 place-items-center rounded-2xl transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110",
+                    "grid size-12 place-items-center rounded-2xl transition-transform duration-500",
                     active
                       ? "animate-pulse-ring bg-violet-gradient text-primary-foreground"
                       : "bg-muted text-muted-foreground",
@@ -70,7 +70,7 @@ export function PillarCards({ className }: { className?: string }) {
                   className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
                 >
                   Lihat produk
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="size-4 transition-transform" />
                 </Link>
               ) : (
                 <p className="mt-6 text-sm font-medium text-muted-foreground">Segera hadir</p>

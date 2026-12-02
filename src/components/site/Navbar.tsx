@@ -39,7 +39,7 @@ export function Navbar() {
           scrolled ? "h-16" : "h-20",
         )}
       >
-        <Link to="/" onClick={() => setOpen(false)} className="transition-transform hover:scale-[1.02]">
+        <Link to="/" onClick={() => setOpen(false)}>
           <Logo />
         </Link>
         <nav className="hidden items-center gap-1 rounded-full border border-midnight-foreground/10 bg-midnight-foreground/5 p-1 lg:flex">

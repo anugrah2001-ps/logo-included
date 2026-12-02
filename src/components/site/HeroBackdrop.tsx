@@ -8,9 +8,9 @@ const STARS = [
 export function HeroBackdrop({ stars = true }: { stars?: boolean }) {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-      <div className="absolute inset-0 grid-stars opacity-30 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
-      <div className="absolute -right-32 -top-40 size-[36rem] animate-aurora rounded-full bg-violet/35 blur-3xl" />
-      <div className="absolute -bottom-48 -left-24 size-[28rem] animate-aurora rounded-full bg-gold/15 blur-3xl [animation-delay:-6s]" />
+      <div className="absolute inset-0 grid-stars opacity-15 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+      <div className="absolute -right-32 -top-40 size-[36rem] animate-aurora rounded-full bg-violet/0" />
+      <div className="absolute -bottom-48 -left-24 size-[28rem] animate-aurora rounded-full bg-gold/0 [animation-delay:-6s]" />
       {stars &&
         STARS.map(([x, y, d], i) => (
         <span
@@ -19,7 +19,7 @@ export function HeroBackdrop({ stars = true }: { stars?: boolean }) {
           style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${d}s` }}
         />
       ))}
-      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-midnight-foreground/20 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-midnight-foreground/10" />
     </div>
   );
 }

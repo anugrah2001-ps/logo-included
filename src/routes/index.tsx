@@ -74,7 +74,7 @@ function Index() {
               <Button asChild size="lg" className="group">
                 <Link to="/produk">
                   Jelajahi Produk Simpanan
-                  <ArrowRight className="transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="transition-transform" />
                 </Link>
               </Button>
               <Button asChild size="lg" variant="on-dark">
@@ -88,7 +88,7 @@ function Index() {
           </div>
 
           <div className="relative mx-auto w-full max-w-md animate-scale-in pb-20 [animation-delay:250ms] lg:pb-0">
-            <div className="absolute inset-6 -z-0 rounded-[2rem] bg-violet/40 blur-3xl" aria-hidden />
+            <div className="absolute inset-6 -z-0 rounded-[2rem] bg-violet/40" aria-hidden />
             <Tilt className="relative">
               <div className="animate-float-slow">
                 <VirtualCard name="Anugrah Satria" number="5279 4410 •••• 2026" />
@@ -153,7 +153,7 @@ function Index() {
               <Button asChild variant="outline" className="group">
                 <Link to="/produk">
                   Lihat semua spesifikasi
-                  <ArrowRight className="transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="transition-transform" />
                 </Link>
               </Button>
             </Reveal>
@@ -173,7 +173,7 @@ function Index() {
                   <p className="mt-2 flex-1 text-sm text-muted-foreground">{p.note}</p>
                   <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
                     Detail & simulasi
-                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="size-4 transition-transform" />
                   </span>
                 </Link>
               </Reveal>
@@ -187,7 +187,7 @@ function Index() {
         <SectionHeading eyebrow="Buka Rekening" title="Tiga langkah, langsung jadi" center />
         <div className="relative mt-14 grid gap-10 md:grid-cols-3">
           <Reveal className="absolute left-[16%] right-[16%] top-7 hidden md:block">
-            <div className="h-px animate-draw-line bg-gradient-to-r from-violet via-gold to-violet [animation-delay:300ms]" />
+            <div className="h-px animate-draw-line bg-border [animation-delay:300ms]" />
           </Reveal>
           {STEPS.map((s, i) => (
             <Reveal key={s.title} delay={i * 180} className="relative text-center">
@@ -219,7 +219,7 @@ function Index() {
               <Button asChild size="lg" variant="gold" className="group mt-8">
                 <Link to="/produk" search={{ tab: "tabungan" }}>
                   Buka Rekening Sekarang
-                  <ArrowRight className="transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="transition-transform" />
                 </Link>
               </Button>
             </div>

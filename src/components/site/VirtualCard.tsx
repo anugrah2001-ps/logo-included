@@ -19,8 +19,8 @@ export function VirtualCard({
         className,
       )}
     >
-      <div className="absolute -right-16 -top-16 size-56 rounded-full bg-violet/40 blur-2xl" aria-hidden />
-      <div className="absolute -bottom-20 -left-10 size-48 rounded-full bg-gold/20 blur-2xl" aria-hidden />
+      <div className="absolute -right-16 -top-16 size-56 rounded-full bg-violet/40" aria-hidden />
+      <div className="absolute -bottom-20 -left-10 size-48 rounded-full bg-gold/20" aria-hidden />
       <div className="relative flex h-full flex-col justify-between">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-2">

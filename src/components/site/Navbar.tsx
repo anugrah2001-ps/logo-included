@@ -9,6 +9,7 @@ const NAV = [
   { to: "/", label: "Beranda" },
   { to: "/profil", label: "Profil Bank" },
   { to: "/produk", label: "Produk Simpanan" },
+  { to: "/kredit", label: "Produk Kredit" },
   { to: "/ekosistem", label: "Ekosistem Layanan" },
 ] as const;
 

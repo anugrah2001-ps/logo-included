@@ -23,13 +23,13 @@ const TAHAP = [
   {
     no: "Tahap 1",
     title: "Identitas Bank & Desain Produk Pendanaan",
-    status: "aktif" as const,
+    status: "selesai" as const,
     items: ["Identitas & profil bank", "Tabungan Aster Saver", "Aster Giro Bisnis", "Aster Deposito Berjangka"],
   },
   {
     no: "Tahap 2",
     title: "Produk Kredit",
-    status: "segera" as const,
+    status: "aktif" as const,
     items: ["Kredit konsumtif (KTA digital)", "Kredit modal kerja UMKM", "Analisis kredit 5C digital"],
   },
   {
@@ -48,8 +48,8 @@ function Ekosistem() {
         title="Ekosistem perbankan digital Bank Aster"
         desc="Tiga pilar layanan yang saling terhubung: menghimpun dana, menyalurkan kredit, dan memudahkan transaksi sehari-hari."
         chips={[
-          { icon: PiggyBank, label: "Simpanan", value: "Aktif" },
-          { icon: Landmark, label: "Kredit", value: "Tahap 2" },
+          { icon: PiggyBank, label: "Simpanan", value: "Selesai" },
+          { icon: Landmark, label: "Kredit", value: "Aktif" },
           { icon: CreditCard, label: "Digital", value: "Tahap 3" },
         ]}
       />
@@ -64,7 +64,7 @@ function Ekosistem() {
             {/* Progress rail */}
             <Reveal className="absolute left-0 right-0 top-0 hidden lg:block">
               <div className="h-1 rounded-full bg-muted">
-                <div className="h-full w-1/3 animate-draw-line rounded-full bg-violet-gradient [animation-delay:200ms]" />
+                <div className="h-full w-2/3 animate-draw-line rounded-full bg-violet-gradient [animation-delay:200ms]" />
               </div>
             </Reveal>
             <ol className="grid gap-6 lg:grid-cols-3 lg:pt-8">
@@ -82,7 +82,7 @@ function Ekosistem() {
                       <div className="relative">
                         <div className="flex items-center justify-between">
                           <span className={cn("text-sm font-bold", active ? "text-gold" : "text-primary")}>{t.no}</span>
-                          <Badge variant={t.status}>{active ? "Aktif" : "Tahap Berikutnya"}</Badge>
+                          <Badge variant={t.status}>{active ? "Aktif" : t.status === "selesai" ? "Selesai" : "Tahap Berikutnya"}</Badge>
                         </div>
                         <h3 className={cn("mt-4 text-xl font-bold", active ? "text-midnight-foreground" : "text-foreground")}>
                           {t.title}

@@ -17,6 +17,7 @@ export function Footer() {
             <li><Link to="/" className="hover:text-midnight-foreground">Beranda</Link></li>
             <li><Link to="/profil" className="hover:text-midnight-foreground">Profil Bank</Link></li>
             <li><Link to="/produk" className="hover:text-midnight-foreground">Produk Simpanan</Link></li>
+            <li><Link to="/kredit" className="hover:text-midnight-foreground">Produk Kredit</Link></li>
             <li><Link to="/ekosistem" className="hover:text-midnight-foreground">Ekosistem Layanan</Link></li>
           </ul>
         </div>

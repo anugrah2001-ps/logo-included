@@ -47,7 +47,7 @@ export function Navbar() {
             <Link
               key={n.to}
               to={n.to}
-              activeOptions={{ exact: true }}
+              activeOptions={{ exact: true, includeSearch: false }}
               className="rounded-full px-4 py-2 text-sm font-medium text-midnight-muted transition-all duration-300 hover:text-midnight-foreground data-[status=active]:bg-midnight-foreground data-[status=active]:text-midnight"
             >
               {n.label}
@@ -77,7 +77,7 @@ export function Navbar() {
               key={n.to}
               to={n.to}
               onClick={() => setOpen(false)}
-              activeOptions={{ exact: true }}
+              activeOptions={{ exact: true, includeSearch: false }}
               className="rounded-xl px-4 py-3 text-sm font-medium text-midnight-muted data-[status=active]:bg-midnight-foreground/10 data-[status=active]:text-midnight-foreground"
             >
               {n.label}

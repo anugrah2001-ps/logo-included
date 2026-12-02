@@ -1,7 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Briefcase, Check, Clock, Percent, Store, Wallet } from "lucide-react";
+import { ArrowRight, Briefcase, Check, Clock, ExternalLink, Percent, Store, Wallet } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { HeroBackdrop } from "@/components/site/HeroBackdrop";
 import { PageHero, SectionHeading } from "@/components/site/Section";
 import { Reveal } from "@/components/site/Reveal";
 import { Rate, SpecTable } from "@/components/produk/SpecTable";
@@ -9,6 +11,9 @@ import { SimulasiKredit, type Simulasi } from "@/components/kredit/SimulasiKredi
 import { Analisis5C, LIMA_C } from "@/components/kredit/Analisis5C";
 import { KREDIT, hitungCicilan } from "@/lib/kredit";
 import { formatRupiah } from "@/lib/simpanan";
+
+// Ganti dengan link Google Form Pengajuan Kredit milik kelompokmu
+const GFORM_KREDIT_URL = "https://docs.google.com/forms";
 
 export const Route = createFileRoute("/kredit")({
   head: () => ({
@@ -123,6 +128,37 @@ function Kredit() {
       <section className="container-aster py-24">
         <SectionHeading eyebrow="Analisis Kredit 5C Digital" title="Cek kelayakan sebelum mengajukan" desc="Jawab beberapa pertanyaan berdasarkan prinsip 5C. Sistem menilai tiap aspek secara instan." />
         <div className="mt-12"><Analisis5C simulasi={sim} /></div>
+      </section>
+
+      {/* CTA Penutup: Langsung Ajukan Kredit via Google Form */}
+      <section className="container-aster pb-24">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-[2rem] bg-hero px-8 py-14 text-center md:px-16">
+            <HeroBackdrop stars={false} />
+            <div className="relative">
+              <h2 className="text-3xl font-extrabold text-midnight-foreground md:text-4xl">
+                Siap mengajukan <span className="text-shimmer-gold">{sim.jenis === "umkm" ? "Kredit UMKM?" : "KTA Digital?"}</span>
+              </h2>
+              <p className="mx-auto mt-4 max-w-xl text-midnight-muted">
+                Lanjutkan pengajuan pinjamanmu secara online melalui formulir resmi Bank Aster, atau buka rekening pencairan terlebih dahulu jika belum memiliki rekening.
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                <Button asChild size="lg" variant="gold" className="group">
+                  <a href={GFORM_KREDIT_URL} target="_blank" rel="noopener noreferrer">
+                    Ajukan {sim.jenis === "umkm" ? "Kredit UMKM" : "KTA Digital"} (Google Form)
+                    <ExternalLink />
+                  </a>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white">
+                  <Link to="/produk" search={{ tab: sim.jenis === "umkm" ? "giro" : "tabungan" }}>
+                    {sim.jenis === "umkm" ? "Buka Aster Giro Bisnis" : "Buka Rekening Aster Saver"}
+                    <ArrowRight />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </section>
     </>
   );

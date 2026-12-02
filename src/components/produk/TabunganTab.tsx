@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { z } from "zod";
-import { CheckCircle2, RotateCcw } from "lucide-react";
+import { CheckCircle2, ExternalLink, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { VirtualCard } from "@/components/site/VirtualCard";
 import { Rate, SpecTable } from "./SpecTable";
 import { TABUNGAN, formatRupiah, nomorKartuVirtual, nomorRekeningVirtual } from "@/lib/simpanan";
+
+// Ganti dengan link Google Form pendaftaran Tabungan Aster Saver milik kelompokmu
+const GFORM_TABUNGAN_URL = "https://docs.google.com/forms";
 
 const schema = z.object({
   nama: z.string().trim().min(3, "Nama minimal 3 huruf").max(60, "Nama maksimal 60 huruf")
@@ -118,16 +121,25 @@ export function TabunganTab() {
                 <p className="mt-0.5 font-bold text-gold">2,5% p.a.</p>
               </div>
             </div>
-            <Button
-              variant="outline"
-              className="w-full"
-              onClick={() => {
-                setResult(null);
-                setForm({ nama: "", nik: "", hp: "", setoran: "" });
-              }}
-            >
-              <RotateCcw /> Simulasi Ulang
-            </Button>
+
+            <div className="space-y-3">
+              <Button asChild size="lg" className="w-full">
+                <a href={GFORM_TABUNGAN_URL} target="_blank" rel="noopener noreferrer">
+                  Lanjut Pendaftaran & Simpan Data (Google Form)
+                  <ExternalLink />
+                </a>
+              </Button>
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={() => {
+                  setResult(null);
+                  setForm({ nama: "", nik: "", hp: "", setoran: "" });
+                }}
+              >
+                <RotateCcw /> Simulasi Ulang
+              </Button>
+            </div>
           </div>
         )}
       </div>

@@ -12,8 +12,7 @@ import { Analisis5C, LIMA_C } from "@/components/kredit/Analisis5C";
 import { KREDIT, hitungCicilan } from "@/lib/kredit";
 import { formatRupiah } from "@/lib/simpanan";
 
-// Ganti dengan link Google Form Pengajuan Kredit milik kelompokmu
-const GFORM_KREDIT_URL = "https://docs.google.com/forms";
+const GFORM_KREDIT_URL = "https://forms.gle/rSFwMFxNjy6CfeSx5";
 
 export const Route = createFileRoute("/kredit")({
   head: () => ({

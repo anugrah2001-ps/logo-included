@@ -6,8 +6,8 @@ export const TABUNGAN = {
   bungaPa: 2.5,
 } as const;
 
-export const GIRO_FORM_URL = "https://forms.google.com/simulasi-giro-bank-aster";
-export const DEPOSITO_FORM_URL = "https://forms.google.com/simulasi-deposito-bank-aster";
+export const GIRO_FORM_URL = "https://forms.gle/RmkwwLrjU8UDQLrA6";
+export const DEPOSITO_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfLPRYyg8ecfFBTZJZmKLbfFYLPQVZf60O_0VQl5_nrEJLDuQ/viewform";
 
 export const DEPOSITO_MIN = 1_000_000;
 export const PAJAK_BUNGA = 0.2;

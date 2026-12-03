@@ -8,8 +8,7 @@ import { VirtualCard } from "@/components/site/VirtualCard";
 import { Rate, SpecTable } from "./SpecTable";
 import { TABUNGAN, formatRupiah, nomorKartuVirtual, nomorRekeningVirtual } from "@/lib/simpanan";
 
-// Ganti dengan link Google Form pendaftaran Tabungan Aster Saver milik kelompokmu
-const GFORM_TABUNGAN_URL = "https://docs.google.com/forms";
+const GFORM_TABUNGAN_URL = "https://forms.gle/vmqnKrbKyp4EN2886";
 
 const schema = z.object({
   nama: z.string().trim().min(3, "Nama minimal 3 huruf").max(60, "Nama maksimal 60 huruf")

@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Digital transaction simulations use session-only React state and pure rules in `src/lib/transaksi.ts`, covered by unit tests; no real money or customer data is stored, and daily transfer totals use Jakarta calendar dates.
 - Savings product numbers, deposit interest/tax math and form URLs live in `src/lib/simpanan.ts` (tested in `simpanan.test.ts`); UI imports from there so specs stay in one place.
 - Navbar and Footer are mounted once in `src/routes/__root.tsx`; each nav item is its own route (`/`, `/profil`, `/produk`, `/ekosistem`), and `/produk` selects its tab via the optional `tab` search param.
 - Motion lives in `src/styles.css` (keyframes + `animate-*`, `reveal`, `card-lift` utilities, with a `prefers-reduced-motion` override) and in small helpers under `src/components/site/` (`Reveal`, `CountUp`/`AnimatedNumber`, `Tilt`, `HeroBackdrop`, `OrbitVisual`); reuse these instead of adding an animation library, keeping the bundle small and effects consistent.

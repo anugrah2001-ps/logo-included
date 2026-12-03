@@ -25,6 +25,8 @@ export const Route = createFileRoute("/profil")({
       { name: "description", content: "Profil PT Bank Aster Digital Indonesia: visi, misi, keunggulan, dan model layanan digital." },
       { property: "og:title", content: "Profil Bank — Bank Aster" },
       { property: "og:description", content: "Kenali visi, misi, dan keunggulan Bank Aster sebagai bank digital konvensional." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Profil,

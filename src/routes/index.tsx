@@ -33,6 +33,8 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content: "Tumbuh Cerdas, Terarah Pasti. Buka rekening Bank Aster 100% online.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,

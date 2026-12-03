@@ -20,6 +20,8 @@ export const Route = createFileRoute("/produk")({
       { name: "description", content: "Spesifikasi dan simulasi Tabungan Aster Saver, Aster Giro Bisnis, dan Aster Deposito Berjangka." },
       { property: "og:title", content: "Produk Simpanan — Bank Aster" },
       { property: "og:description", content: "Bandingkan tabungan, giro, dan deposito Bank Aster lengkap dengan simulasi." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Produk,

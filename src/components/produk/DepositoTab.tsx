@@ -26,20 +26,20 @@ export function DepositoTab() {
   const r = hitungDeposito(valid ? nominal : 0, tenor);
 
   return (
-    <div className="grid items-start gap-8 lg:grid-cols-2">
-      <div className="space-y-6">
+    <div className="grid items-start gap-6 sm:gap-8 lg:grid-cols-2">
+      <div className="min-w-0 space-y-6">
         <SpecTable
           title="Spesifikasi Aster Deposito Berjangka"
           rows={[
             ["Tenor", "1, 3, 6, 12 Bulan"],
-            ["Suku Bunga", <Rate>Hingga 5,5% p.a.</Rate>],
+            ["Suku Bunga", <Rate key="r">Hingga 5,5% p.a.</Rate>],
             ["Minimum Penempatan", formatRupiah(DEPOSITO_MIN)],
             ["Ketentuan", "Opsi ARO / pencairan otomatis saat jatuh tempo"],
           ]}
         />
         <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-soft">
-          <div className="px-6 pt-5 text-sm font-semibold text-foreground">Suku bunga per tenor</div>
-          <div className="grid grid-cols-4 gap-3 p-5">
+          <div className="px-5 pt-5 text-sm font-semibold text-foreground sm:px-6">Suku bunga per tenor</div>
+          <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-4 sm:p-5">
             {DEPOSITO_TENOR.map((t) => (
               <div key={t.bulan} className="rounded-2xl bg-gold-soft p-3 text-center">
                 <p className="text-xs font-medium text-gold-foreground">{t.bulan} Bulan</p>
@@ -50,8 +50,8 @@ export function DepositoTab() {
         </div>
       </div>
 
-      <div className="rounded-3xl border border-border bg-card p-7 shadow-soft">
-        <h3 className="text-xl font-bold text-foreground">Kalkulator Bunga Deposito</h3>
+      <div className="min-w-0 rounded-3xl border border-border bg-card p-5 shadow-soft sm:p-7">
+        <h3 className="text-lg font-bold text-foreground sm:text-xl">Kalkulator Bunga Deposito</h3>
         <p className="mt-1 text-sm text-muted-foreground">Hitung perkiraan bunga bersih setelah pajak 20%.</p>
 
         <div className="mt-6 space-y-3">
@@ -90,7 +90,7 @@ export function DepositoTab() {
 
         <div className="mt-6 space-y-3">
           <Label>Tenor</Label>
-          <div className="grid grid-cols-4 gap-2" role="radiogroup" aria-label="Pilih tenor">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="Pilih tenor">
             {DEPOSITO_TENOR.map((t) => (
               <button
                 key={t.bulan}
@@ -111,30 +111,30 @@ export function DepositoTab() {
           </div>
         </div>
 
-        <dl className="mt-7 space-y-3 rounded-2xl bg-muted/60 p-5 text-sm">
-          <div className="flex justify-between">
+        <dl className="mt-7 space-y-3 rounded-2xl bg-muted/60 p-4 text-sm sm:p-5">
+          <div className="flex justify-between gap-2">
             <dt className="text-muted-foreground">Suku bunga</dt>
             <dd className="font-bold text-gold">{r.bungaPa.toLocaleString("id-ID")}% p.a.</dd>
           </div>
-          <div className="flex justify-between">
+          <div className="flex justify-between gap-2">
             <dt className="text-muted-foreground">Bunga kotor</dt>
             <dd className="font-semibold text-foreground" data-testid="bunga-kotor"><AnimatedNumber value={r.bungaKotor} format={formatRupiah} /></dd>
           </div>
-          <div className="flex justify-between">
+          <div className="flex justify-between gap-2">
             <dt className="text-muted-foreground">Pajak bunga (20%)</dt>
             <dd className="font-semibold text-destructive">− <AnimatedNumber value={r.pajak} format={formatRupiah} /></dd>
           </div>
-          <div className="flex items-end justify-between border-t border-border pt-3">
+          <div className="flex flex-wrap items-end justify-between gap-2 border-t border-border pt-3">
             <dt className="font-semibold text-foreground">Bunga bersih</dt>
-            <dd className="text-2xl font-extrabold text-primary" data-testid="bunga-bersih"><AnimatedNumber value={r.bungaBersih} format={formatRupiah} /></dd>
+            <dd className="text-xl font-extrabold text-primary sm:text-2xl" data-testid="bunga-bersih"><AnimatedNumber value={r.bungaBersih} format={formatRupiah} /></dd>
           </div>
-          <div className="flex justify-between text-xs">
+          <div className="flex justify-between gap-2 text-xs">
             <dt className="text-muted-foreground">Total dana saat jatuh tempo</dt>
             <dd className="font-semibold text-foreground"><AnimatedNumber value={valid ? r.totalJatuhTempo : 0} format={formatRupiah} /></dd>
           </div>
         </dl>
 
-        <Button asChild size="lg" variant="gold" className="mt-6 w-full">
+        <Button asChild size="lg" variant="gold" className="mt-6 h-auto w-full whitespace-normal py-3.5 text-center leading-snug">
           <a href={DEPOSITO_FORM_URL} target="_blank" rel="noopener noreferrer">
             Buka Deposito via Google Form <ExternalLink />
           </a>

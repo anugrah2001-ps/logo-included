@@ -32,32 +32,34 @@ export function GiroTab() {
 
   return (
     <div className="space-y-8">
-      <div className="grid items-start gap-8 lg:grid-cols-2">
-        <SpecTable
-          title="Spesifikasi Aster Giro Bisnis"
-          rows={[
-            ["Manfaat", "Kelola arus kas bisnis & transaksi nominal besar"],
-            ["Karakteristik", "Cek/Bilyet Giro digital & laporan mutasi lengkap"],
-            ["Jasa Giro", <Rate>Hingga 2,0% p.a.</Rate>],
-            ["Perhitungan", "Tiering saldo harian, dibayarkan setiap akhir bulan, dikenai pajak 20%"],
-            ["Persyaratan", "e-KTP pengurus, NPWP Badan, NIB/SIUP, Akta Pendirian"],
-            ["Biaya Admin", "Rp 25.000/bln"],
-            ["Setoran Awal", "Rp 1.000.000"],
-          ]}
-        />
-        <div className="flex h-full flex-col rounded-3xl bg-hero p-8 text-midnight-foreground">
+      <div className="grid items-start gap-6 sm:gap-8 lg:grid-cols-2">
+        <div className="min-w-0">
+          <SpecTable
+            title="Spesifikasi Aster Giro Bisnis"
+            rows={[
+              ["Manfaat", "Kelola arus kas bisnis & transaksi nominal besar"],
+              ["Karakteristik", "Cek/Bilyet Giro digital & laporan mutasi lengkap"],
+              ["Jasa Giro", <Rate key="r">Hingga 2,0% p.a.</Rate>],
+              ["Perhitungan", "Tiering saldo harian, dibayarkan setiap akhir bulan, dikenai pajak 20%"],
+              ["Persyaratan", "e-KTP pengurus, NPWP Badan, NIB/SIUP, Akta Pendirian"],
+              ["Biaya Admin", "Rp 25.000/bln"],
+              ["Setoran Awal", "Rp 1.000.000"],
+            ]}
+          />
+        </div>
+        <div className="flex h-full min-w-0 flex-col rounded-3xl bg-hero p-6 text-midnight-foreground sm:p-8">
           <Building2 className="size-9 text-gold" />
-          <h3 className="mt-5 text-2xl font-bold">Rekening giro untuk bisnis yang bertumbuh</h3>
-          <p className="mt-3 leading-relaxed text-midnight-muted">
+          <h3 className="mt-5 text-xl font-bold sm:text-2xl">Rekening giro untuk bisnis yang bertumbuh</h3>
+          <p className="mt-3 text-sm leading-relaxed text-midnight-muted sm:text-base">
             Terbitkan Cek dan Bilyet Giro secara digital, pantau mutasi harian, dan kelola transaksi
             bernominal besar dari satu dasbor. Saldo makin besar, jasa giro makin tinggi.
           </p>
-          <div className="mt-6 rounded-2xl bg-midnight-foreground/5 p-5">
+          <div className="mt-6 rounded-2xl bg-midnight-foreground/5 p-4 sm:p-5">
             <p className="text-sm font-semibold">Siapkan dokumen berikut:</p>
-            <ul className="mt-3 grid grid-cols-2 gap-2.5 text-sm text-midnight-muted">
+            <ul className="mt-3 grid grid-cols-1 gap-2.5 text-sm text-midnight-muted sm:grid-cols-2">
               {DOKUMEN.map((d) => (
                 <li key={d} className="flex items-center gap-2">
-                  <FileCheck2 className="size-4 text-gold" /> {d}
+                  <FileCheck2 className="size-4 shrink-0 text-gold" /> {d}
                 </li>
               ))}
             </ul>
@@ -65,7 +67,9 @@ export function GiroTab() {
           <div className="mt-auto pt-8">
             <Dialog>
               <DialogTrigger asChild>
-                <Button size="lg" className="w-full">Simulasi Pembukaan Rekening Giro</Button>
+                <Button size="lg" className="h-auto w-full whitespace-normal py-3.5 text-center leading-snug">
+                  Simulasi Pembukaan Rekening Giro
+                </Button>
               </DialogTrigger>
               <DialogContent className="rounded-3xl sm:max-w-md">
                 <DialogHeader>
@@ -78,11 +82,11 @@ export function GiroTab() {
                 <ul className="space-y-2 rounded-2xl bg-muted/60 p-4 text-sm">
                   {DOKUMEN.map((d) => (
                     <li key={d} className="flex items-center gap-2 text-foreground">
-                      <FileCheck2 className="size-4 text-primary" /> {d}
+                      <FileCheck2 className="size-4 shrink-0 text-primary" /> {d}
                     </li>
                   ))}
                 </ul>
-                <Button asChild size="lg" className="w-full">
+                <Button asChild size="lg" className="h-auto w-full whitespace-normal py-3.5 text-center">
                   <a href={GIRO_FORM_URL} target="_blank" rel="noopener noreferrer">
                     Lanjutkan ke Google Form Giro <ExternalLink />
                   </a>
@@ -93,40 +97,42 @@ export function GiroTab() {
         </div>
       </div>
 
-      <div className="grid items-start gap-8 lg:grid-cols-2">
-        <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-soft">
-          <div className="bg-midnight px-6 py-4 text-sm font-semibold text-midnight-foreground">
+      <div className="grid items-start gap-6 sm:gap-8 lg:grid-cols-2">
+        <div className="min-w-0 overflow-hidden rounded-3xl border border-border bg-card shadow-soft">
+          <div className="bg-midnight px-4 py-3.5 text-sm font-semibold text-midnight-foreground sm:px-6 sm:py-4">
             Tiering Jasa Giro (p.a.)
           </div>
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="bg-muted/50 text-left text-muted-foreground">
-                <th className="px-6 py-3 font-medium">Saldo rata-rata harian</th>
-                <th className="px-6 py-3 text-right font-medium">Jasa giro</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {GIRO_TIER.map((t) => {
-                const active = t.bungaPa === r.bungaPa;
-                return (
-                  <tr key={t.min} className={cn("transition-colors", active && "bg-gold-soft")}>
-                    <td className="px-6 py-3.5 font-medium text-foreground">{tierLabel(t.min, t.max)}</td>
-                    <td className="px-6 py-3.5 text-right font-extrabold text-gold-foreground">
-                      {t.bungaPa.toLocaleString("id-ID", { minimumFractionDigits: 1 })}%
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-          <p className="px-6 py-4 text-xs leading-relaxed text-muted-foreground">
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="bg-muted/50 text-left text-muted-foreground">
+                  <th className="px-4 py-3 font-medium sm:px-6">Saldo rata-rata harian</th>
+                  <th className="px-4 py-3 text-right font-medium sm:px-6">Jasa giro</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {GIRO_TIER.map((t) => {
+                  const active = t.bungaPa === r.bungaPa;
+                  return (
+                    <tr key={t.min} className={cn("transition-colors", active && "bg-gold-soft")}>
+                      <td className="px-4 py-3.5 font-medium text-foreground sm:px-6">{tierLabel(t.min, t.max)}</td>
+                      <td className="px-4 py-3.5 text-right font-extrabold text-gold-foreground sm:px-6">
+                        {t.bungaPa.toLocaleString("id-ID", { minimumFractionDigits: 1 })}%
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="px-4 py-4 text-xs leading-relaxed text-muted-foreground sm:px-6">
             Suku bunga berlaku untuk seluruh saldo sesuai tier. Jasa giro dikenai pajak 20% dan dapat berubah sewaktu-waktu
             mengikuti ketentuan bank dan LPS.
           </p>
         </div>
 
-        <div className="rounded-3xl border border-border bg-card p-7 shadow-soft">
-          <h3 className="text-xl font-bold text-foreground">Kalkulator Jasa Giro</h3>
+        <div className="min-w-0 rounded-3xl border border-border bg-card p-5 shadow-soft sm:p-7">
+          <h3 className="text-lg font-bold text-foreground sm:text-xl">Kalkulator Jasa Giro</h3>
           <p className="mt-1 text-sm text-muted-foreground">Estimasi jasa giro per bulan berdasarkan saldo rata-rata.</p>
           <div className="mt-6 space-y-3">
             <Label htmlFor="saldo-giro">Saldo rata-rata harian</Label>
@@ -153,24 +159,24 @@ export function GiroTab() {
               <span>Rp 1 miliar</span>
             </div>
           </div>
-          <dl className="mt-7 space-y-3 rounded-2xl bg-muted/60 p-5 text-sm">
-            <div className="flex justify-between">
+          <dl className="mt-7 space-y-3 rounded-2xl bg-muted/60 p-4 text-sm sm:p-5">
+            <div className="flex justify-between gap-2">
               <dt className="text-muted-foreground">Tier jasa giro</dt>
               <dd className="font-bold text-gold">{r.bungaPa.toLocaleString("id-ID", { minimumFractionDigits: 1 })}% p.a.</dd>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-2">
               <dt className="text-muted-foreground">Jasa giro kotor / bulan</dt>
               <dd className="font-semibold text-foreground"><AnimatedNumber value={r.jasaKotor} format={formatRupiah} /></dd>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-2">
               <dt className="text-muted-foreground">Pajak (20%)</dt>
               <dd className="font-semibold text-destructive">− <AnimatedNumber value={r.pajak} format={formatRupiah} /></dd>
             </div>
-            <div className="flex items-end justify-between border-t border-border pt-3">
+            <div className="flex flex-wrap items-end justify-between gap-2 border-t border-border pt-3">
               <dt className="font-semibold text-foreground">Jasa giro bersih</dt>
-              <dd className="text-2xl font-extrabold text-primary"><AnimatedNumber value={r.jasaBersih} format={formatRupiah} /></dd>
+              <dd className="text-xl font-extrabold text-primary sm:text-2xl"><AnimatedNumber value={r.jasaBersih} format={formatRupiah} /></dd>
             </div>
-            <div className="flex justify-between text-xs">
+            <div className="flex justify-between gap-2 text-xs">
               <dt className="text-muted-foreground">Setelah biaya admin Rp 25.000</dt>
               <dd className={cn("font-semibold", r.bersihSetelahAdmin < 0 ? "text-destructive" : "text-foreground")}>
                 {r.bersihSetelahAdmin < 0 ? "− " : ""}<AnimatedNumber value={Math.abs(r.bersihSetelahAdmin)} format={formatRupiah} />

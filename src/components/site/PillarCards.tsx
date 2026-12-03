@@ -11,6 +11,7 @@ export const PILLARS = [
     items: "Tabungan, Giro, Deposito",
     desc: "Fondasi pendanaan Bank Aster: tabungan harian, giro untuk bisnis, dan deposito berjangka dengan bunga kompetitif.",
     to: "/produk" as const,
+    cta: "Lihat produk",
     status: "aktif" as const,
   },
   {
@@ -19,15 +20,17 @@ export const PILLARS = [
     items: "Konsumtif & UMKM",
     desc: "Pembiayaan kebutuhan pribadi dan modal usaha UMKM dengan proses analisis kredit yang sepenuhnya digital.",
     to: "/kredit" as const,
+    cta: "Lihat produk",
     status: "aktif" as const,
   },
   {
     icon: CreditCard,
     title: "Layanan Digital",
-    items: "Transfer, QRIS, Tagihan",
-    desc: "Transfer antarbank, pembayaran QRIS, dan pembayaran tagihan rutin langsung dari aplikasi Bank Aster.",
-    to: undefined,
-    status: "segera" as const,
+    items: "Setor/Tarik Tunai, Transfer, Tagihan",
+    desc: "Simulasi transaksi teller, transfer antarbank, pembayaran tagihan, dan top up langsung di Pusat Layanan Bank Aster.",
+    to: "/ekosistem" as const,
+    cta: "Buka layanan",
+    status: "aktif" as const,
   },
 ];
 
@@ -69,7 +72,7 @@ export function PillarCards({ className }: { className?: string }) {
                   to={p.to}
                   className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
                 >
-                  Lihat produk
+                  {p.cta}
                   <ArrowRight className="size-4 transition-transform" />
                 </Link>
               ) : (
